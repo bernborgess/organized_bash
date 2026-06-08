@@ -20,6 +20,8 @@ usage () {
     exit 1
 }
 
+# TODO: Use GNU getopt to enable double dash args
+# We will use them for the script specific args like --city-name="Belo Horizonte"
 while getopts "vo:fhcs:n:a:" OPTION; do
     case $OPTION in
     v)  VERBOSE=true ;;
