@@ -6,22 +6,24 @@ source ./definitions.sh
 # Arguments are all parsed by the main_script.sh. 
 # ? Script specific arguments are passed on demand.
 usage () {
-    echo "Usage: $0 [-v] [-o output_file] [-f] [-h] [-c]"
+    echo "Usage: $0 [-v] [-o output_file] [-f] [-h] [-c] [-s script_file]"
     echo ""
     echo "Options:"
     echo "  -v              Enable verbose output"
     echo "  -o output_file  Select custom output file"
     echo "  -f              Force regeneration of all files"
+    echo "  -s script.sh    Specific script to run"
     echo "  -h              Show this help message"
     echo "  -c              Clean all files"
     exit 1
 }
 
-while getopts "vo:fhc" OPTION; do
+while getopts "vo:fhcs:" OPTION; do
     case $OPTION in
     v)  VERBOSE=true ;;
     o)  OUTPUT_FILE=$OPTARG ;;
     f)  FORCE=true ;;
+    s)  SCRIPT=$OPTARG ;;
     h)  usage ;;
     c)  CLEAN=true ;;
     esac
@@ -37,7 +39,12 @@ if [ -n "$CLEAN" ]; then
     exit 0
 fi
 
-. do_work.sh
+# Only run a specific script (and its deps)
+if [ -n "$SCRIPT" ]; then
+    . $SCRIPT
+else
+    . do_work.sh
+fi
 
 if (( STEPS < 1 )); then
     print_blue "Nothing to be done"
