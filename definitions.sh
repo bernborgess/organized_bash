@@ -12,6 +12,10 @@ FORCE=false
 VERBOSE=false
 STEPS=0
 
+# Script specific flags
+CITY_NAME=""
+CITY_ABBREV=""
+
 # Setup (idempotent)
 mkdir -p $OUTPUT_DIR
 
@@ -21,5 +25,5 @@ print_blue () {
 }
 
 print_red () {
-    $VERBOSE && echo -e "\e[0;31m ! ${1}\e[0m"
+    echo -e "\e[0;31m ! ${1}\e[0m"
 }

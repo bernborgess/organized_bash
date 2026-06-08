@@ -6,7 +6,7 @@ source ./definitions.sh
 # Arguments are all parsed by the main_script.sh. 
 # ? Script specific arguments are passed on demand.
 usage () {
-    echo "Usage: $0 [-v] [-o output_file] [-f] [-h] [-c] [-s script_file]"
+    echo "Usage: $0 [-v] [-o output_file] [-f] [-h] [-c] [-s script_file] [-n city_name]"
     echo ""
     echo "Options:"
     echo "  -v              Enable verbose output"
@@ -15,10 +15,12 @@ usage () {
     echo "  -s script.sh    Specific script to run"
     echo "  -h              Show this help message"
     echo "  -c              Clean all files"
+    echo "  -n              City name"
+    echo "  -a              City abbreviation"
     exit 1
 }
 
-while getopts "vo:fhcs:" OPTION; do
+while getopts "vo:fhcs:n:a:" OPTION; do
     case $OPTION in
     v)  VERBOSE=true ;;
     o)  OUTPUT_FILE=$OPTARG ;;
@@ -26,6 +28,8 @@ while getopts "vo:fhcs:" OPTION; do
     s)  SCRIPT=$OPTARG ;;
     h)  usage ;;
     c)  CLEAN=true ;;
+    n)  CITY_NAME=$OPTARG ;;
+    a)  CITY_ABBREV=$OPTARG ;;
     esac
 done
 
